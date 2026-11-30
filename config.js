@@ -58,8 +58,8 @@ window.SITE_CONFIG = {
 
   // Cassette gift – a song
   music: {
-    youtubeId: "TyMUY2CDrjc", // Haareya – Arijit Singh (Meri Pyaari Bindu)
-    label: "HAAREYA<3",
+    youtubeId: "ZwrcuypKZTM", // O Khuda – Amaal Mallik (Hero)
+    label: "O KHUDA<3",
   },
 
   // Envelope gift – the letter
