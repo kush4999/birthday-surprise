@@ -197,7 +197,7 @@
   }
   function startSong() {
     const origin = location.protocol.startsWith('http') ? `&origin=${encodeURIComponent(location.origin)}` : '';
-    yt.src = `https://www.youtube.com/embed/${C.music.youtubeId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${origin}`;
+    yt.src = `https://www.youtube-nocookie.com/embed/${C.music.youtubeId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${origin}`;
     setPlaying(true);
     fakeProg = 0;
     clearInterval(progTimer);
