@@ -58,6 +58,12 @@ window.SITE_CONFIG = {
 
   // Cassette gift – a song
   music: {
+    // Option A – play your own file from the site (no YouTube, no ads):
+    //   put it in assets/media/ and set e.g. file: "assets/media/song.mp4"
+    //   (mp4, webm or mp3; keep it under ~90 MB for GitHub)
+    file: "",
+    cover: "", // optional picture shown before it plays, e.g. "assets/photos/main.jpg"
+    // Option B – used when `file` is empty: a YouTube video ID
     youtubeId: "ZwrcuypKZTM", // O Khuda – Amaal Mallik (Hero)
     label: "O KHUDA<3",
   },

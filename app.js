@@ -195,7 +195,38 @@
   function ytCmd(func, args = []) {
     try { yt.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (e) {}
   }
+
+  /* Own file mode: set music.file in config.js (mp4 / webm / mp3) and it plays
+     from the site itself — no YouTube, no ads. Falls back to YouTube otherwise. */
+  const localFile = C.music.file;
+  let vid = null;
+  if (localFile) {
+    vid = document.createElement('video');
+    vid.src = localFile;
+    vid.preload = 'metadata';
+    vid.playsInline = true;
+    vid.setAttribute('playsinline', '');
+    if (C.music.cover) vid.poster = C.music.cover;
+    vid.className = 'local-video';
+    yt.replaceWith(vid);
+    const fill = $('#progress-fill');
+    const bar = $('.progress');
+    vid.addEventListener('timeupdate', () => { if (vid.duration) fill.style.width = `${(vid.currentTime / vid.duration) * 100}%`; });
+    vid.addEventListener('play', () => setPlaying(true));
+    vid.addEventListener('pause', () => setPlaying(false));
+    vid.addEventListener('ended', () => setPlaying(false));
+    vid.addEventListener('click', () => (vid.paused ? vid.play() : vid.pause()));
+    vid.addEventListener('dblclick', () => (vid.requestFullscreen || vid.webkitEnterFullscreen || (() => {})).call(vid));
+    bar.classList.add('seekable');
+    bar.addEventListener('click', (e) => {
+      if (!vid.duration) return;
+      const r = bar.getBoundingClientRect();
+      vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
+    });
+  }
+
   function startSong() {
+    if (vid) { vid.currentTime = 0; vid.play().catch(() => setPlaying(false)); return; }
     const origin = location.protocol.startsWith('http') ? `&origin=${encodeURIComponent(location.origin)}` : '';
     yt.src = `https://www.youtube-nocookie.com/embed/${C.music.youtubeId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${origin}`;
     setPlaying(true);
@@ -207,11 +238,23 @@
       $('#progress-fill').style.width = `${fakeProg}%`;
     }, 1000);
   }
-  function stopSong() { yt.src = 'about:blank'; setPlaying(false); clearInterval(progTimer); }
+  function stopSong() {
+    if (vid) { vid.pause(); return; }
+    yt.src = 'about:blank'; setPlaying(false); clearInterval(progTimer);
+  }
   function setPlaying(p) { playing = p; playBtn.textContent = p ? '❚❚' : '▶'; }
-  playBtn.addEventListener('click', () => { ytCmd(playing ? 'pauseVideo' : 'playVideo'); setPlaying(!playing); });
-  $('#ctl-prev').addEventListener('click', () => { ytCmd('seekTo', [0, true]); fakeProg = 0; });
-  $('#ctl-next').addEventListener('click', () => { ytCmd('seekTo', [60, true]); });
+  playBtn.addEventListener('click', () => {
+    if (vid) { vid.paused ? vid.play() : vid.pause(); return; }
+    ytCmd(playing ? 'pauseVideo' : 'playVideo'); setPlaying(!playing);
+  });
+  $('#ctl-prev').addEventListener('click', () => {
+    if (vid) { vid.currentTime = Math.max(0, vid.currentTime - 10); return; }
+    ytCmd('seekTo', [0, true]); fakeProg = 0;
+  });
+  $('#ctl-next').addEventListener('click', () => {
+    if (vid) { vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10); return; }
+    ytCmd('seekTo', [60, true]);
+  });
   $('#ctl-like').addEventListener('click', (e) => { e.currentTarget.classList.toggle('liked'); e.currentTarget.textContent = e.currentTarget.classList.contains('liked') ? '♥' : '♡'; });
 
   /* ---------- letter ---------- */
