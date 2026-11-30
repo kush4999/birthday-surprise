@@ -245,7 +245,7 @@ img { display: block; max-width: 100%; }
 .progress.seekable { height: 8px; cursor: pointer; }
 .player-bar { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; }
 .player-bear { width: clamp(80px, 11vw, 120px); flex: none; margin-bottom: -10px; }
-.player-main { flex: 1; }
+.player-main { flex: 1; min-width: 0; }
 .track { font-family: 'Fredoka', sans-serif; font-weight: 500; letter-spacing: 2px; color: #555; }
 .progress { height: 4px; background: #c9cfdb; border-radius: 4px; margin: 8px 0; overflow: hidden; }
 .progress span { display: block; height: 100%; width: 0; background: #555; transition: width 1s linear; }

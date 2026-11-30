@@ -17,7 +17,7 @@ The bears and gift icons are drawn in `art.js` (SVG). Colours and fonts are in `
 
 ## Preview locally
 ```bash
-python3 -m http.server 5173 --directory birthday-site
+python3 birthday-site/serve.py
 ```
 Then open http://localhost:5173. Use a local server rather than double-clicking `index.html`, because YouTube won't play from a `file://` page.
 
@@ -28,3 +28,6 @@ It's a plain static site, so you can host the `birthday-site` folder for free an
 
 ## After editing
 When you change any file, bump the `?v=` number on the file links in `index.html` (for example `?v=3` to `?v=4`) so phones load the new version instead of an old saved copy.
+
+## Song file only on this computer
+`config.local.js` and the videos in `assets/media/` are not uploaded to GitHub (see `.gitignore`). On this laptop the song screen plays `assets/media/okhuda.mp4`; the public link uses the YouTube video from `config.js`.

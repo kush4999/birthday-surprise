@@ -1,1 +1,5 @@
 .DS_Store
+assets/media/*.mp4
+assets/media/*.mp3
+assets/media/*.webm
+config.local.js
