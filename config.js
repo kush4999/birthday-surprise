@@ -9,6 +9,7 @@ window.SITE_CONFIG = {
 
   // Screen 1 – the question
   ask: {
+    hello: "Heyy Tuttr",
     line1: "I made something special for u",
     line2: "do u wanna see it?",
     yes: "YES",
@@ -22,6 +23,7 @@ window.SITE_CONFIG = {
     line1: "happy",
     line2: "Birthday",
     button: "CLICK ME",
+    cakeText: "Tulsi",
   },
 
   // Screen 3 – the gift menu
@@ -31,29 +33,27 @@ window.SITE_CONFIG = {
 
   // Camera gift – photo + message, then collage
   photos: {
-    heading: "To my love,",
-    mainPhoto: "assets/photos/main.jpg",
+    mainPhoto: "assets/photos/main-waterfall.jpg",
+    messageTitle: "Happy birthday to my favorite person! ❤️",
     message: [
-      "Happy birthday to my favorite person!",
-      "Wishing you the happiest of birthdays!",
-      "You make every day special, happy birthday!",
-      "Cheers to another year of amazing memories!",
-      "Have the best birthday ever!",
-      "You're more than just a friend, you're family.",
-      "May your birthday be as wonderful as you are.",
-      "Wishing u the absolute best on your best day of the year!",
+      "You’re not just my sister, you’re my best friend, my safe and happy place. Life feels a little brighter and easier with you around.",
+      "Thank you for always being there, for making me smile, and for being you. I’m so lucky to have you in my life.",
+      "Wishing you endless happiness, love, laughter, and everything your heart desires. Love you always! 🎂✨",
     ],
     collage: [
-      "assets/photos/collage1.jpg",
-      "assets/photos/collage2.jpg",
-      "assets/photos/collage3.jpg",
-      "assets/photos/collage4.jpg",
-      "assets/photos/collage5.jpg",
-      "assets/photos/collage6.jpg",
-      "assets/photos/collage7.jpg",
-      "assets/photos/collage8.jpg",
+      "assets/photos/memory2.jpg",
+      "assets/photos/memory3.jpg",
+      "assets/photos/memory4.jpg",
+      "assets/photos/memory5.jpg",
+      "assets/photos/memory6.jpg",
+      "assets/photos/memory7.jpg",
+      "assets/photos/memory8.jpg",
+      "assets/photos/memory9.jpg",
+      "assets/photos/memory10.jpg",
+      "assets/photos/memory12.jpg",
+      "assets/photos/memory11.jpg",
+      "assets/photos/memory1.jpg",
     ],
-    collageSticker: "how cute!",
   },
 
   // Cassette gift – a song
@@ -72,7 +72,7 @@ window.SITE_CONFIG = {
   letter: {
     titleTop: "The sweet",
     titleBottom: "Letter",
-    photo: "assets/photos/letter.jpg",
+    photo: "assets/photos/letter-waterfall.jpg",
     sticker: "I love you!",
     stickerFace: "≧ω≦",
     paragraphs: [

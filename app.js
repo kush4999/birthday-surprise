@@ -7,6 +7,7 @@
   document.title = C.pageTitle;
 
   /* ---------- fill content from config ---------- */
+  $('#hey-text').textContent = C.ask.hello || '';
   $('#btn-yes').textContent = C.ask.yes;
   $('#btn-no').textContent = C.ask.no;
   $('#btn-retry').textContent = C.ask.tryAgain;
@@ -20,8 +21,8 @@
   $('#gift-envelope').innerHTML = A.envelope;
   $('#gift-cassette').innerHTML = A.cassette;
 
-  $('#photos-heading').textContent = C.photos.heading;
   $('#main-photo').src = C.photos.mainPhoto;
+  $('#message-title').textContent = C.photos.messageTitle || '';
   $('#message-inner').innerHTML = C.photos.message.map((l) => `<p>${esc(l)}</p>`).join('');
 
   const collage = $('#collage');
@@ -31,39 +32,81 @@
     fig.style.setProperty('--r', `${((i * 37) % 9) - 4}deg`);
     fig.style.setProperty('--d', `${i * 90}ms`);
     fig.innerHTML = `<img src="${src}" alt="" />`;
+    fig.addEventListener('click', () => openLightbox(i));
     collage.appendChild(fig);
   });
-  if (C.photos.collageSticker) {
-    const s = document.createElement('span');
-    s.className = 'cute-sticker';
-    s.textContent = C.photos.collageSticker;
-    collage.appendChild(s);
+
+  /* ---------- photo viewer ---------- */
+  const lb = $('#lightbox');
+  const lbImg = $('#lb-img');
+  const photos = C.photos.collage;
+  let lbIndex = 0;
+  function showPhoto(i) {
+    lbIndex = (i + photos.length) % photos.length;
+    lbImg.classList.remove('in'); void lbImg.offsetWidth;
+    lbImg.src = photos[lbIndex];
+    lbImg.classList.add('in');
   }
+  function openLightbox(i) {
+    showPhoto(i);
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+  }
+  $('#lb-prev').addEventListener('click', (e) => { e.stopPropagation(); showPhoto(lbIndex - 1); });
+  $('#lb-next').addEventListener('click', (e) => { e.stopPropagation(); showPhoto(lbIndex + 1); });
+  $('#lb-close').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') showPhoto(lbIndex + 1);
+    else if (e.key === 'ArrowLeft') showPhoto(lbIndex - 1);
+    else if (e.key === 'Escape') closeLightbox();
+  });
+  let touchX = null;
+  lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) showPhoto(lbIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
 
   $('#track-label').textContent = C.music.label;
 
   $('#lt1').textContent = C.letter.titleTop;
   $('#lt2').textContent = C.letter.titleBottom;
   $('#letter-photo').src = C.letter.photo;
-  $('#letter-sticker').textContent = C.letter.sticker;
-  $('#letter-face').textContent = C.letter.stickerFace;
   $('#signoff').textContent = C.letter.signOff;
 
   /* ---------- bears ---------- */
   const askBears = $('#ask-bears');
   const setAskBears = (mode) => {
     askBears.innerHTML = mode === 'no'
-      ? `<div class="bear stacked">${A.bear('blue', 'angry')}<div class="under">${A.bear('brown', 'closed')}</div></div>`
-      : `<div class="bear bob">${A.bear('blue', 'happy', { box: true })}</div><div class="bear bob d2">${A.bear('brown', 'happy', { wave: true })}</div>`;
+      ? `<div class="angry" aria-label="angry"><span class="a-main">😡</span><span class="a-side l">😤</span><span class="a-side r">😠</span><span class="a-pop p1">💢</span><span class="a-pop p2">💢</span></div>`
+      : `<div class="bear bob">${A.bear('blue', 'happy', { box: true })}</div><div class="bear bob d2">${A.bear('brown', 'happy')}</div>`;
   };
   setAskBears('yes');
 
-  $('#bday-bears-left').innerHTML = `<div class="bear">${A.bear('brown', 'closed', { hat: true })}</div><div class="cake">${A.cake}</div><div class="bear">${A.bear('blue', 'happy', { hat: true })}</div>`;
-  $('#bday-bears-right').innerHTML = `<div class="bear bob">${A.bear('brown', 'happy', { hat: true, wave: true })}</div><div class="bear bob d2">${A.bear('blue', 'closed', { hat: true })}</div>`;
+  $('#bday-bears').innerHTML = `<div class="bear bob">${A.bear('brown', 'closed', { hat: true })}</div><div class="cake">${A.cake(C.greeting.cakeText)}</div><div class="bear bob d2">${A.bear('blue', 'happy', { hat: true })}</div>`;
   $('#collage-bears-left').innerHTML = `<div class="bear">${A.bear('blue', 'closed')}</div><div class="bear">${A.bear('brown', 'happy')}</div>`;
   $('#collage-bears-right').innerHTML = `<div class="bear bob">${A.bear('brown', 'happy', { wave: true })}</div><div class="bear bob d2">${A.bear('blue', 'happy')}</div>`;
   $('#player-bear').innerHTML = `<div class="bear">${A.bear('blue', 'closed')}</div>`;
-  $('#letter-bear').innerHTML = A.bear('brown', 'happy', { wave: true });
+
+  /* ---------- party decor on the first screen ---------- */
+  {
+    const gifts = [
+      ['#f9c5d5', '#e0607e', 'g1'], ['#bfe3f5', '#f48fb1', 'g2'], ['#ffe08a', '#9f8be0', 'g3'],
+      ['#d6cdf5', '#ffd23f', 'g4'], ['#c9f0d8', '#f48fb1', 'g5'],
+    ].map(([b, r, k]) => `<div class="gift-box ${k}">${A.gift(b, r)}</div>`).join('');
+    const sc = ['#f48fb1', '#9fd8f0', '#ffd23f', '#c8baf5'];
+    const sprinkles = Array.from({ length: window.innerWidth < 700 ? 18 : 34 }, (_, i) =>
+      `<i style="left:${Math.random() * 98}%;top:${10 + Math.random() * 86}%;--c:${sc[i % 4]};--r:${Math.random() * 180}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s"></i>`).join('');
+    $('#ask-party').innerHTML = `${gifts}<div class="sprinkles">${sprinkles}</div>`;
+  }
 
   /* ---------- scattered stars ---------- */
   $$('.stars').forEach((layer) => {
@@ -123,6 +166,7 @@
   }
   function onLeave(id) {
     if (id === 's-photos') stopAutoScroll();
+    if (id === 's-collage') closeLightbox();
     if (id === 's-music') stopSong();
   }
 
@@ -133,20 +177,26 @@
   type(askText, `${C.ask.line1}\n${C.ask.line2}`, 40);
 
   $('#btn-yes').addEventListener('click', () => go('s-bday'));
-  $('#btn-no').addEventListener('click', () => {
-    $('#ask-buttons').classList.add('hidden');
-    $('#retry-buttons').classList.remove('hidden');
-    askText.classList.add('red');
-    setAskBears('no');
-    type(askText, C.ask.noReply, 70);
-  });
-  $('#btn-retry').addEventListener('click', () => {
-    $('#retry-buttons').classList.add('hidden');
-    $('#ask-buttons').classList.remove('hidden');
-    askText.classList.remove('red');
-    setAskBears('yes');
-    type(askText, `${C.ask.line1}\n${C.ask.line2}`, 40);
-  });
+  const askScreen = $('#s-ask');
+  const askInner = $('.ask-inner');
+  let swapTimer;
+  // crossfade the ask content between the normal and the "no" state
+  function setNoState(isNo) {
+    clearTimeout(swapTimer);
+    askInner.classList.add('fading');
+    swapTimer = setTimeout(() => {
+      askScreen.classList.toggle('is-no', isNo);
+      $('#ask-buttons').classList.toggle('hidden', isNo);
+      $('#retry-buttons').classList.toggle('hidden', !isNo);
+      askText.classList.toggle('red', isNo);
+      setAskBears(isNo ? 'no' : 'yes');
+      askScreen.scrollTop = 0;
+      askInner.classList.remove('fading');
+      type(askText, isNo ? C.ask.noReply : `${C.ask.line1}\n${C.ask.line2}`, isNo ? 70 : 40);
+    }, 280);
+  }
+  $('#btn-no').addEventListener('click', () => setNoState(true));
+  $('#btn-retry').addEventListener('click', () => setNoState(false));
 
   $('#btn-clickme').addEventListener('click', () => go('s-menu'));
 

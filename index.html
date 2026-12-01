@@ -7,18 +7,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gochi+Hand&family=Pacifico&family=Sacramento&family=Great+Vibes&family=Caveat:wght@500;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
   <main id="app">
 
     <!-- 1. ASK -->
     <section class="screen screen-ask active" id="s-ask">
-      <div class="big-heart" aria-hidden="true">
-        <svg viewBox="0 0 100 90"><path d="M50 88C20 66 2 50 2 28 2 13 14 2 28 2c9 0 17 5 22 12C55 7 63 2 72 2c14 0 26 11 26 26 0 22-18 38-48 60z"/></svg>
-      </div>
+      <div class="party" id="ask-party" aria-hidden="true"></div>
       <div class="ask-inner">
-        <h1 class="hand" id="ask-text"></h1>
+        <h1 class="hey-title" id="hey-text"></h1>
+        <h2 class="hand" id="ask-text"></h2>
         <div class="bears" id="ask-bears"></div>
         <div class="btn-row" id="ask-buttons">
           <button class="chunky" id="btn-yes"></button>
@@ -39,8 +38,7 @@
         <span class="l2" id="g2"></span>
       </h1>
       <button class="candy-heart" id="btn-clickme"><span id="clickme-text"></span></button>
-      <div class="corner-bears left" id="bday-bears-left"></div>
-      <div class="corner-bears right" id="bday-bears-right"></div>
+      <div class="corner-bears center" id="bday-bears"></div>
     </section>
 
     <!-- 3. MENU -->
@@ -59,13 +57,14 @@
       <div class="stars"></div>
       <div class="photo-layout">
         <div class="photo-left">
-          <h2 class="script-title" id="photos-heading"></h2>
           <div class="star-frame"><img id="main-photo" alt="" /></div>
         </div>
-        <div class="message-box" id="message-box"><div class="message-inner" id="message-inner"></div></div>
+        <div class="message-col">
+          <h2 class="message-title" id="message-title"></h2>
+          <div class="message-box" id="message-box"><div class="message-inner" id="message-inner"></div></div>
+        </div>
       </div>
       <button class="nav-arrow" data-go="s-collage" aria-label="Next">›</button>
-      <button class="home-btn" data-go="s-menu" aria-label="Back to gifts">⌂</button>
     </section>
 
     <!-- 4b. COLLAGE -->
@@ -106,9 +105,9 @@
         <div class="letter-left">
           <span class="yellow-star s1">★</span>
           <span class="yellow-star s2">★</span>
+          <span class="yellow-star s3">★</span>
+          <span class="yellow-star s4">★</span>
           <div class="stamp"><img id="letter-photo" alt="" /></div>
-          <div class="bubble"><span id="letter-sticker"></span><small id="letter-face"></small></div>
-          <div class="letter-bear" id="letter-bear"></div>
         </div>
         <div class="letter-right">
           <h2 class="letter-title"><span id="lt1"></span><span id="lt2"></span></h2>
@@ -119,11 +118,19 @@
       <button class="nav-arrow" data-go="s-menu" aria-label="Back to gifts">›</button>
     </section>
 
+    <!-- photo viewer (collage) -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+      <button class="lb-nav prev" id="lb-prev" aria-label="Previous photo">‹</button>
+      <figure class="lb-frame"><img id="lb-img" alt="" /></figure>
+      <button class="lb-nav next" id="lb-next" aria-label="Next photo">›</button>
+    </div>
+
   </main>
 
-  <script src="config.js?v=6"></script>
+  <script src="config.js?v=20"></script>
   <script src="config.local.js"></script>
-  <script src="art.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="art.js?v=20"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

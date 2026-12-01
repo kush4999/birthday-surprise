@@ -63,13 +63,13 @@ window.ART = (() => {
     </svg>`;
   }
 
-  const cake = `<svg viewBox="0 0 120 100" class="cake-svg" aria-hidden="true">
+  const cake = (text = 'HAPPY') => `<svg viewBox="0 0 120 100" class="cake-svg" aria-hidden="true">
     <rect x="58" y="6" width="5" height="18" rx="2" fill="#f7a8c4" stroke="${OL}" stroke-width="2"/>
     <path d="M60.5 0 q5 6 0 8 q-5 -2 0 -8z" fill="#ffcf4a"/>
     <rect x="22" y="24" width="77" height="28" rx="8" fill="#ffe3ec" stroke="${OL}" stroke-width="3"/>
     <path d="M22 34 q10 8 19 0 q10 8 19 0 q10 8 19 0 q10 8 20 0" fill="none" stroke="#f48fb1" stroke-width="4"/>
     <rect x="8" y="52" width="104" height="38" rx="9" fill="#fff6d8" stroke="${OL}" stroke-width="3"/>
-    <text x="60" y="78" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#f48fb1">HAPPY</text>
+    <text x="60" y="79" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${text.length > 6 ? 13 : 19}" fill="#f48fb1">${text.replace(/[<>&"]/g, '')}</text>
   </svg>`;
 
   const camera = `<svg viewBox="0 0 140 120" aria-hidden="true">
@@ -104,5 +104,14 @@ window.ART = (() => {
     <path d="M128 22 c-3 -4 -9 -1 -6 3 l6 5 l6 -5 c3 -4 -3 -7 -6 -3z" fill="#e0607e"/>
   </svg>`;
 
-  return { bear, cake, camera, envelope, cassette };
+  // Wrapped present: box colour, ribbon colour
+  const gift = (box, ribbon) => `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 26 c-10 -18 -30 -14 -24 -2 c3 5 14 4 24 2z M50 26 c10 -18 30 -14 24 -2 c-3 5 -14 4 -24 2z" fill="${ribbon}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="14" y="40" width="72" height="54" rx="6" fill="${box}" stroke="${OL}" stroke-width="3"/>
+    <rect x="8" y="26" width="84" height="18" rx="5" fill="${box}" stroke="${OL}" stroke-width="3"/>
+    <rect x="43" y="26" width="14" height="68" fill="${ribbon}" stroke="${OL}" stroke-width="3"/>
+    <circle cx="28" cy="62" r="3" fill="#fff" opacity=".7"/><circle cx="72" cy="76" r="3" fill="#fff" opacity=".7"/><circle cx="30" cy="82" r="2" fill="#fff" opacity=".7"/>
+  </svg>`;
+
+  return { bear, cake, camera, envelope, cassette, gift };
 })();
