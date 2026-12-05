@@ -159,13 +159,11 @@
       t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
       burstConfetti();
     }
-    if (id === 's-photos') startAutoScroll();
     if (id === 's-collage') $$('.polaroid').forEach((f) => { f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; });
     if (id === 's-music') startSong();
     if (id === 's-letter') revealLetter();
   }
   function onLeave(id) {
-    if (id === 's-photos') stopAutoScroll();
     if (id === 's-collage') closeLightbox();
     if (id === 's-music') stopSong();
   }
@@ -216,27 +214,6 @@
     }
   }
 
-  /* ---------- auto scrolling message ---------- */
-  let scrollRaf, scrollPaused = false, scrollStartT;
-  const msgBox = $('#message-box');
-  ['pointerdown', 'wheel', 'touchstart'].forEach((ev) =>
-    msgBox.addEventListener(ev, () => { scrollPaused = true; }, { passive: true }));
-  function startAutoScroll() {
-    msgBox.scrollTop = 0;
-    scrollPaused = false;
-    scrollStartT = performance.now();
-    let pos = 0;
-    const step = (t) => {
-      if (!scrollPaused && t - scrollStartT > 1500) {
-        pos += 0.35;
-        msgBox.scrollTop = pos;
-        if (pos >= msgBox.scrollHeight - msgBox.clientHeight) scrollPaused = true;
-      }
-      scrollRaf = requestAnimationFrame(step);
-    };
-    scrollRaf = requestAnimationFrame(step);
-  }
-  function stopAutoScroll() { cancelAnimationFrame(scrollRaf); }
 
   /* ---------- music ---------- */
   const yt = $('#yt');
