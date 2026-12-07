@@ -348,7 +348,14 @@ img { display: block; max-width: 100%; }
 }
 .letter-title span { display: block; }
 .letter-title span + span { padding-left: 1em; }
-.letter-body { font-family: 'Caveat', cursive; font-size: clamp(21px, 2vw, 26px); line-height: 1.55; color: #333; }
+/* soft paper card so the stripes and stars don't sit behind the words */
+.letter-right {
+  background: rgba(255, 253, 248, .93);
+  border-radius: 22px;
+  padding: clamp(16px, 2.4vw, 32px) clamp(16px, 2.6vw, 36px);
+  box-shadow: 0 10px 30px rgba(74, 107, 154, .16), 0 0 0 3px rgba(255, 255, 255, .8);
+}
+.letter-body { font-family: 'Caveat', cursive; font-weight: 500; font-size: clamp(21px, 2vw, 26px); line-height: 1.55; color: #2a2a33; }
 .letter-body p { margin-bottom: .5em; opacity: 0; animation: fadeUp .9s ease forwards; animation-delay: var(--d); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .signoff { font-family: 'Caveat', cursive; font-size: clamp(22px, 2.2vw, 28px); text-align: right; color: #555; margin-top: 10px; }
