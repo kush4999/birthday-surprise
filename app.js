@@ -86,26 +86,27 @@
   const askBears = $('#ask-bears');
   const setAskBears = (mode) => {
     askBears.innerHTML = mode === 'no'
-      ? `<div class="angry" aria-label="angry"><span class="a-main">😡</span><span class="a-side l">😤</span><span class="a-side r">😠</span><span class="a-pop p1">💢</span><span class="a-pop p2">💢</span></div>`
-      : `<div class="bear bob">${A.bear('blue', 'happy', { box: true })}</div><div class="bear bob d2">${A.bear('brown', 'happy')}</div>`;
+      ? `<div class="angry" aria-label="sad, angry and crying pups"><div class="a-side l">${A.pup('sad')}</div><div class="a-main">${A.pup('angry')}</div><div class="a-side r">${A.pup('crying')}</div></div>`
+      : `<div class="bear bob">${A.pup('happy', { box: true })}</div><div class="bird bob d2">${A.bird({ wave: true })}</div>`;
   };
   setAskBears('yes');
 
-  $('#bday-bears').innerHTML = `<div class="bear bob">${A.bear('brown', 'closed', { hat: true })}</div><div class="cake">${A.cake(C.greeting.cakeText)}</div><div class="bear bob d2">${A.bear('blue', 'happy', { hat: true })}</div>`;
-  $('#collage-bears-left').innerHTML = `<div class="bear">${A.bear('blue', 'closed')}</div><div class="bear">${A.bear('brown', 'happy')}</div>`;
-  $('#collage-bears-right').innerHTML = `<div class="bear bob">${A.bear('brown', 'happy', { wave: true })}</div><div class="bear bob d2">${A.bear('blue', 'happy')}</div>`;
-  $('#player-bear').innerHTML = `<div class="bear">${A.bear('blue', 'closed')}</div>`;
+  $('#bday-bears').innerHTML = `<div class="bird bob">${A.bird({ hat: true, closed: true })}</div><div class="cake">${A.cake(C.greeting.cakeText)}</div><div class="bear bob d2">${A.pup('happy', { hat: true, wave: true })}</div>`;
+  $('#collage-bears-left').innerHTML = `<div class="bear">${A.pup('closed')}</div><div class="bird">${A.bird()}</div>`;
+  $('#collage-bears-right').innerHTML = `<div class="bird bob">${A.bird({ wave: true })}</div><div class="bear bob d2">${A.pup('happy', { wave: true })}</div>`;
+  $('#player-bear').innerHTML = `<div class="bear">${A.pup('closed')}</div><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span>`;
 
   /* ---------- party decor on the first screen ---------- */
   {
     const gifts = [
-      ['#f9c5d5', '#e0607e', 'g1'], ['#bfe3f5', '#f48fb1', 'g2'], ['#ffe08a', '#9f8be0', 'g3'],
-      ['#d6cdf5', '#ffd23f', 'g4'], ['#c9f0d8', '#f48fb1', 'g5'],
+      ['#d62b2b', '#ffd23f', 'g1'], ['#ffd23f', '#d62b2b', 'g2'], ['#9ccff0', '#d62b2b', 'g3'],
     ].map(([b, r, k]) => `<div class="gift-box ${k}">${A.gift(b, r)}</div>`).join('');
-    const sc = ['#f48fb1', '#9fd8f0', '#ffd23f', '#c8baf5'];
+    const clouds = ['c1', 'c2', 'c3'].map((k) => `<div class="cloud ${k}">${A.cloud}</div>`).join('');
+    const house = `<div class="doghouse">${A.doghouse}</div>`;
+    const sc = ['#d62b2b', '#1b1b1b', '#ffd23f', '#3b8fd9'];
     const sprinkles = Array.from({ length: window.innerWidth < 700 ? 18 : 34 }, (_, i) =>
       `<i style="left:${Math.random() * 98}%;top:${10 + Math.random() * 86}%;--c:${sc[i % 4]};--r:${Math.random() * 180}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s"></i>`).join('');
-    $('#ask-party').innerHTML = `${gifts}<div class="sprinkles">${sprinkles}</div>`;
+    $('#ask-party').innerHTML = `${clouds}<div class="sprinkles">${sprinkles}</div>${gifts}${house}`;
   }
 
   /* ---------- scattered stars ---------- */
@@ -113,7 +114,8 @@
     const n = window.innerWidth < 700 ? 12 : 20;
     for (let i = 0; i < n; i++) {
       const s = document.createElement('span');
-      s.textContent = '★';
+      s.textContent = ['♪', '★', '♥', '♫', '✶'][i % 5];
+      s.className = ['ink', 'gold', 'red', 'ink', 'blue'][i % 5];
       s.style.left = `${Math.random() * 96}%`;
       s.style.top = `${Math.random() * 94}%`;
       s.style.fontSize = `${14 + Math.random() * 22}px`;
@@ -202,7 +204,7 @@
   function burstConfetti() {
     const box = $('#confetti');
     box.innerHTML = '';
-    const colors = ['#f48fb1', '#9fd8f0', '#ffd23f', '#c8baf5', '#ffffff'];
+    const colors = ['#d62b2b', '#ffd23f', '#3b8fd9', '#1b1b1b', '#ffffff'];
     for (let i = 0; i < 70; i++) {
       const p = document.createElement('i');
       p.style.left = `${Math.random() * 100}%`;
